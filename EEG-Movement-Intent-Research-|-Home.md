@@ -32,7 +32,7 @@ EEG data is collected from multiple subjects performing specific movements. The 
 
 1. **Loading Data**: Load EEG data and corresponding event markers into a DataFrame.
 2. **Handling Missing Markers**: Identify and exclude subjects without markers.
-3. **Removing Bad ICA Components**: Use Independent Component Analysis (ICA) to remove artifacts from the EEG data (according to literature).
+3. **Removing Bad ICA Components**: Use Independent Component Analysis (ICA) to remove artifacts from the EEG data.
 4. **Epoch Extraction**: Segment the continuous EEG data into epochs based on event markers.
 5. **Resampling**: Resample the EEG data to a desired sampling frequency.
 6. **Quality Control**: Verify the consistency of sampling frequency, number of samples, and number of channels before and after resampling to ensure uniformity across all datasets.
@@ -98,7 +98,20 @@ Despite the successful compilation of the script, the CNN classification results
 
 Throughout the execution, print statements confirmed that each step was executed correctly, producing the expected outputs. This consistency suggests that the issue may lie within the data preprocessing or characteristics.
 
-In an effort to improve the results, Independent Component Analysis (ICA) was implemented across all six movements. Problematic ICAs were cataloged for exclusion in a CSV file, and this information was integrated into the primary CNN training script. Initial visual inspections of ICAs focused on extensive spatial distribution activity across multiple reference channels, which indicated potential noise or global artifacts rather than neural activity. However, this preliminary measure did not yield the desired improvement in classification accuracy, which remained unchanged.
+In an effort to improve the results, Independent Component Analysis (ICA) was implemented across all six movements. Problematic ICAs were cataloged for exclusion in a CSV file, and this information was integrated into the primary CNN training script. Initial visual inspections of ICAs focused on extensive spatial distribution activity across multiple reference channels, which indicated potential noise or global artifacts rather than neural activity.
+
+<div align="center">
+<img src="https://github.com/EngrIbrahimAdnan/EEG-Movement-Intent-Research/assets/123921774/2e0b15ae-5ce7-4137-ab6d-84156cda2d1e">
+</div>
+
+When you plot ICA components using `ica.plot_components()`, MNE displays a topographic map for each component.
+
+- **Blue**: Represents negative values or the negative polarity of the ICA component.
+- **Red**: Represents positive values or the positive polarity of the ICA component.
+
+These colors indicate the spatial distribution of the independent components across the scalp. For example, a component with strong red values in the frontal region and blue values in the parietal region might indicate a component that is particularly active in the frontal area with an opposite polarity in the parietal area.
+
+However, this preliminary measure did not yield the desired improvement in classification accuracy, which remained unchanged.
 
 Aligning and standardizing channel alignment across epochs within each exercise were intended to facilitate visual inspection. Each plot contained 10 rows, representing epochs from the same exercise, all pointing to the same reference point. This approach aimed to identify anomalies contributing to inaccuracies in the CNN script results. The epochs showed relatively similar characteristics, suggesting no significant anomalies.
 
