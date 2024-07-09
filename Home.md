@@ -1,0 +1,66 @@
+## EEG Movement Intent Research
+
+### Introduction
+
+Using EEG (electroencephalography) data to decode movement intent is a cutting-edge approach that leverages brain signals to interpret a person's intention to move. EEG is a non-invasive neuroimaging technique that records electrical activity in the brain through electrodes placed on the scalp. The key idea is to analyze these neural signals to understand the user's intent to perform specific movements, such as lifting an arm or moving a cursor on a screen. Therefore, our objective is to decode neurophysiological recordings across test subjects into accurate movement intent.
+
+### Research Goals
+
+- Decode EEG signals to determine movement intent.
+- Develop machine learning models, particularly Convolutional Neural Networks (CNNs), for classification tasks.
+- Enhance the preprocessing of EEG data to improve classification accuracy.
+
+### Methodology
+
+#### Data Collection
+
+EEG data is collected from multiple subjects performing specific movements. The data is stored in the BrainVision format, which includes `.vhdr`, `.vmrk`, and `.eeg` files. These files contain the raw EEG recordings and event markers indicating the start and end of each movement.
+
+#### Data Preprocessing
+
+1. **Loading Data**: Load EEG data and corresponding event markers into a DataFrame.
+2. **Handling Missing Markers**: Identify and exclude subjects without markers.
+3. **Removing Bad ICA Components**: Use Independent Component Analysis (ICA) to remove artifacts from the EEG data.
+4. **Epoch Extraction**: Segment the continuous EEG data into epochs based on event markers.
+5. **Resampling**: Resample the EEG data to a desired sampling frequency.
+6. **Quality Control**: Verify the consistency of sampling frequency, number of samples, and number of channels before and after resampling.
+
+#### Data Processing
+
+- Extract events and annotations from the EEG data.
+- Define epochs with specific start and stop events.
+- Store epoch data and labels in lists for further processing.
+
+#### Data Encoding and Splitting
+
+- Convert epoch data and labels to NumPy arrays.
+- Encode class labels using `LabelEncoder`.
+- Split the dataset into training and testing sets.
+
+#### Model Training
+
+- Define a CNN model using TensorFlow's Keras API.
+- Compile the model with Adam optimizer and sparse categorical cross-entropy loss function.
+- Train the model on the training data and validate on the testing data.
+
+#### Model Evaluation
+
+- Evaluate the trained model on the test set.
+- Calculate accuracy metrics.
+- Generate a classification report with precision, recall, and F1-score for each class.
+
+### Preliminary Observations
+
+Despite a successful compilation of the script, the CNN classification output consistently displays all zeroes for every class, raising concerns about the effectiveness of the model's learning process. This suggests that the issue may not originate from within the script itself but rather from the underlying data.
+
+### Next Steps
+
+1. **Advanced Preprocessing**: Explore advanced preprocessing techniques to enhance data quality.
+2. **Channel Alignment**: Align and standardize channel alignment across epochs for visual inspection.
+3. **Artifact Removal**: Implement robust methods for artifact removal to improve data integrity.
+4. **Data Augmentation**: Consider data augmentation techniques to increase the diversity of the training dataset.
+5. **Hyperparameter Tuning**: Optimize the hyperparameters of the CNN model to improve classification performance.
+
+### Conclusion
+
+Decoding movement intent from EEG signals is a promising area of research with significant potential applications. While initial attempts at classification have encountered challenges, ongoing efforts to improve data preprocessing and model training are expected to yield better results. This research aims to contribute to the development of reliable brain-computer interfaces for interpreting and acting on movement intent.
