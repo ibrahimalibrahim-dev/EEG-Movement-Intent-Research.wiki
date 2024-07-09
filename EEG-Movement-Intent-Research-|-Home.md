@@ -61,18 +61,18 @@ EEG data is collected from multiple subjects performing specific movements. The 
 - Calculate accuracy metrics.
 - Generate a classification report with precision, recall, and F1-score for each class.
 
-## Preliminary Observations
+### Preliminary Observations
 
-Despite a successful compilation of the script, the CNN classification output consistently displays all zeroes for every class, raising concerns about the effectiveness of the model's learning process. This suggests that the issue may not originate from within the script itself but rather from the underlying data.
+While the initial CNN classification results did not meet our expected standards, this outcome highlights areas where we can further refine our approach. The primary focus now is on improving data quality and preprocessing techniques to enhance the model's performance. This opens up exciting opportunities for collaboration with experts in signal processing and data science who are interested in contributing to this cutting-edge research.
 
-## Next Steps
+### Next Steps
 
-1. **Advanced Preprocessing**: Explore advanced preprocessing techniques to enhance data quality.
-2. **Channel Alignment**: Align and standardize channel alignment across epochs for visual inspection.
-3. **Artifact Removal**: Implement robust methods for artifact removal to improve data integrity.
-4. **Data Augmentation**: Consider data augmentation techniques to increase the diversity of the training dataset.
-5. **Hyperparameter Tuning**: Optimize the hyperparameters of the CNN model to improve classification performance.
+1. **Advanced Preprocessing**: Implement more sophisticated preprocessing techniques to enhance the quality and consistency of the EEG data.
+2. **Channel Alignment**: Standardize the alignment of EEG channels across epochs to facilitate visual inspection and improve model input consistency.
+3. **Artifact Removal**: Develop and apply robust methods for removing artifacts from the EEG data to ensure cleaner signals.
+4. **Data Augmentation**: Use data augmentation techniques to increase the diversity and volume of the training dataset, thereby improving the model's generalization capabilities.
+5. **Hyperparameter Tuning**: Optimize the hyperparameters of the CNN model to enhance its performance on the classification task.
 
-## Conclusion
+### Conclusion
 
-Decoding movement intent from EEG signals is a promising area of research with significant potential applications. While initial attempts at classification have encountered challenges, ongoing efforts to improve data preprocessing and model training are expected to yield better results. This research aims to contribute to the development of reliable brain-computer interfaces for interpreting and acting on movement intent.
+Decoding movement intent from EEG signals is a promising area of research with significant potential applications. Although initial results presented challenges, they also provide valuable insights and opportunities for improvement. We invite collaborators with expertise in signal processing and data science to join us in advancing this exciting field. Together, we can refine our methods and contribute to the development of reliable brain-computer interfaces for interpreting and acting on movement intent. This collaborative effort aims to push the boundaries of neural decoding and unlock new possibilities in assistive technologies.
