@@ -18,14 +18,24 @@ Using EEG (electroencephalography) data to decode movement intent is a cutting-e
 
 EEG data is collected from multiple subjects performing specific movements. The data is stored in the BrainVision format, which includes `.vhdr`, `.vmrk`, and `.eeg` files. These files contain the raw EEG recordings and event markers indicating the start and end of each movement.
 
+**Participant Criteria:**
+- Participants must be right-handed.
+
+**Experiment Duration:**
+- The experiment takes approximately one hour, including setup time.
+
+**Attire:**
+- Please wear clothing that allows for active movement of the upper body, such as fitted t-shirts or sportswear.
+- Avoid wearing loose clothing.
+
 ### Data Preprocessing
 
 1. **Loading Data**: Load EEG data and corresponding event markers into a DataFrame.
 2. **Handling Missing Markers**: Identify and exclude subjects without markers.
-3. **Removing Bad ICA Components**: Use Independent Component Analysis (ICA) to remove artifacts from the EEG data.
+3. **Removing Bad ICA Components**: Use Independent Component Analysis (ICA) to remove artifacts from the EEG data (according to literature).
 4. **Epoch Extraction**: Segment the continuous EEG data into epochs based on event markers.
 5. **Resampling**: Resample the EEG data to a desired sampling frequency.
-6. **Quality Control**: Verify the consistency of sampling frequency, number of samples, and number of channels before and after resampling.
+6. **Quality Control**: Verify the consistency of sampling frequency, number of samples, and number of channels before and after resampling to ensure uniformity across all datasets.
 
 ### Data Processing
 
