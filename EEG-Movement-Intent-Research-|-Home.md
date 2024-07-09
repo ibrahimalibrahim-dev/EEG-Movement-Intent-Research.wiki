@@ -1,9 +1,6 @@
-<div align="center">
-<img src"https://github.com/EngrIbrahimAdnan/EEG-Movement-Intent-Research/assets/123921774/bfc1047a-95b2-4b30-8bc4-a7b9033b8413">
-</div>
-
-![image](https://github.com/EngrIbrahimAdnan/EEG-Movement-Intent-Research/assets/123921774/bfc1047a-95b2-4b30-8bc4-a7b9033b8413)
-
+<p align="center">
+<img src="https://github.com/EngrIbrahimAdnan/EEG-Movement-Intent-Research/assets/123921774/bfc1047a-95b2-4b30-8bc4-a7b9033b8413"/>
+</p>
 
 ## Introduction
 
