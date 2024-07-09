@@ -37,12 +37,6 @@ EEG data is collected from multiple subjects performing specific movements. The 
 5. **Resampling**: Resample the EEG data to a desired sampling frequency.
 6. **Quality Control**: Verify the consistency of sampling frequency, number of samples, and number of channels before and after resampling to ensure uniformity across all datasets.
 
-### Data Processing
-
-- Extract events and annotations from the EEG data.
-- Define epochs with specific start and stop events.
-- Store epoch data and labels in lists for further processing.
-
 ### Data Encoding and Splitting
 
 - Convert epoch data and labels to NumPy arrays.
@@ -61,11 +55,11 @@ EEG data is collected from multiple subjects performing specific movements. The 
 - Calculate accuracy metrics.
 - Generate a classification report with precision, recall, and F1-score for each class.
 
-### Preliminary Observations
+## Preliminary Observations
 
 While the initial CNN classification results did not meet our expected standards, this outcome highlights areas where we can further refine our approach. The primary focus now is on improving data quality and preprocessing techniques to enhance the model's performance. This opens up exciting opportunities for collaboration with experts in signal processing and data science who are interested in contributing to this cutting-edge research.
 
-### Next Steps
+## Next Steps
 
 1. **Advanced Preprocessing**: Implement more sophisticated preprocessing techniques to enhance the quality and consistency of the EEG data.
 2. **Channel Alignment**: Standardize the alignment of EEG channels across epochs to facilitate visual inspection and improve model input consistency.
@@ -73,6 +67,6 @@ While the initial CNN classification results did not meet our expected standards
 4. **Data Augmentation**: Use data augmentation techniques to increase the diversity and volume of the training dataset, thereby improving the model's generalization capabilities.
 5. **Hyperparameter Tuning**: Optimize the hyperparameters of the CNN model to enhance its performance on the classification task.
 
-### Conclusion
+## Conclusion
 
 Decoding movement intent from EEG signals is a promising area of research with significant potential applications. Although initial results presented challenges, they also provide valuable insights and opportunities for improvement. We invite collaborators with expertise in signal processing and data science to join us in advancing this exciting field. Together, we can refine our methods and contribute to the development of reliable brain-computer interfaces for interpreting and acting on movement intent. This collaborative effort aims to push the boundaries of neural decoding and unlock new possibilities in assistive technologies.
