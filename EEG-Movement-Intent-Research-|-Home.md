@@ -59,7 +59,7 @@ EEG data is collected from multiple subjects performing specific movements. The 
 
 While the initial CNN classification results did not meet our expected standards, this outcome highlights areas where we can further refine our approach. The primary focus now is on improving data quality and preprocessing techniques to enhance the model's performance. This opens up exciting opportunities for collaboration with experts in signal processing and data science who are interested in contributing to this cutting-edge research.
 
-## Next Steps
+### Next Steps
 
 1. **Advanced Preprocessing**: Implement more sophisticated preprocessing techniques to enhance the quality and consistency of the EEG data.
 2. **Channel Alignment**: Standardize the alignment of EEG channels across epochs to facilitate visual inspection and improve model input consistency.
