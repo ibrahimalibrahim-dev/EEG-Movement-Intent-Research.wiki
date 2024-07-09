@@ -57,16 +57,63 @@ EEG data is collected from multiple subjects performing specific movements. The 
 
 ## Preliminary Observations
 
-While the initial CNN classification results did not meet our expected standards, this outcome highlights areas where we can further refine our approach. The primary focus now is on improving data quality and preprocessing techniques to enhance the model's performance. This opens up exciting opportunities for collaboration with experts in signal processing and data science who are interested in contributing to this cutting-edge research.
+The analysis of the EEG data collected from the participants reveals several important insights. Here is a detailed breakdown of the sample distribution across all six exercises for one of the subjects:
+
+<div align="center">
+   
+|                   |    Samples   |    Sampling frequency  | Samples ÷ Sampling frequency = Duration |
+|     :---:             |     :---:    |   :---:                |       :---:    |
+| extension.vhdr        |  188660      | 500 Hz   | 377.318 seconds   |
+| flexion.vhdr          |  251620      | 500 Hz   | 503.238 seconds|
+| l axial rot.vhdr      |  149910      | 500 Hz   | 299.818 seconds|
+| l lateral bend.vhdr   |  158280      | 500 Hz   | 316.558 seconds|
+| r axial rot.vhdr      |  176600      | 500 Hz   | 353.198 seconds|
+| r lateral bend.vhdr   |  213290      | 500 Hz   | 426.578 seconds|
+
+</div>
+
+Each exercise consists of 10 epochs, marked with 'R1' and 'R2', resulting in a total of:
+
+
+$$ \text{6 exercises * 10 epochs per exercise = 60 epochs} $$
+
+
+For each epoch, the data is 3D, representing voltage, time, and channels. The characteristics are as follows:
+
+- **Durations**: Ranging from 4.2 to 5.5 seconds
+- **Channels**: 32 (by default)
+
+To ensure uniformity, shorter epochs were padded to 5.5 seconds. This results in:
+
+
+$$ \text{Duration * Sampling frequency = 5.5 * 500 = 2750 samples} $$
+
+
+
+The rest of the subjects follow similar characteristics.
+
+## Observations on CNN Classification Output
+
+Despite the successful compilation of the script, the CNN classification results did not meet the expected standards. This outcome points to potential issues with the data quality or preprocessing steps rather than the script itself.
+
+Throughout the execution, print statements confirmed that each step was executed correctly, producing the expected outputs. This consistency suggests that the issue may lie within the data preprocessing or characteristics.
+
+In an effort to improve the results, Independent Component Analysis (ICA) was implemented across all six movements. Problematic ICAs were cataloged for exclusion in a CSV file, and this information was integrated into the primary CNN training script. Initial visual inspections of ICAs focused on extensive spatial distribution activity across multiple reference channels, which indicated potential noise or global artifacts rather than neural activity. However, this preliminary measure did not yield the desired improvement in classification accuracy, which remained unchanged.
+
+Aligning and standardizing channel alignment across epochs within each exercise were intended to facilitate visual inspection. Each plot contained 10 rows, representing epochs from the same exercise, all pointing to the same reference point. This approach aimed to identify anomalies contributing to inaccuracies in the CNN script results. The epochs showed relatively similar characteristics, suggesting no significant anomalies.
+
+Further attempts to diagnose the problem included downsampling the data from 500 Hz to 250 Hz. This resulted in 180 epochs for three test subjects, each lasting 5.5 seconds and comprising 3750 samples. Surprisingly, the classification issue persisted even after this adjustment, indicating that the challenge lies deeper within the data characteristics.
 
 ### Next Steps
 
-1. **Advanced Preprocessing**: Implement more sophisticated preprocessing techniques to enhance the quality and consistency of the EEG data.
+Moving forward, it's imperative to explore advanced preprocessing techniques to enhance the data quality. The following steps are recommended:
+
+1. **Advanced Preprocessing**: Implement more sophisticated preprocessing techniques to improve data consistency.
 2. **Channel Alignment**: Standardize the alignment of EEG channels across epochs to facilitate visual inspection and improve model input consistency.
 3. **Artifact Removal**: Develop and apply robust methods for removing artifacts from the EEG data to ensure cleaner signals.
 4. **Data Augmentation**: Use data augmentation techniques to increase the diversity and volume of the training dataset, thereby improving the model's generalization capabilities.
 5. **Hyperparameter Tuning**: Optimize the hyperparameters of the CNN model to enhance its performance on the classification task.
 
-## Conclusion
+## Invitation for Collaboration
 
 Decoding movement intent from EEG signals is a promising area of research with significant potential applications. Although initial results presented challenges, they also provide valuable insights and opportunities for improvement. We invite collaborators with expertise in signal processing and data science to join us in advancing this exciting field. Together, we can refine our methods and contribute to the development of reliable brain-computer interfaces for interpreting and acting on movement intent. This collaborative effort aims to push the boundaries of neural decoding and unlock new possibilities in assistive technologies.
